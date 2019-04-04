@@ -1,4 +1,4 @@
-### summary POSIX Compliance
+### POSIX Compliance
 
 Issues of non-compliance present in release 1.0:
 

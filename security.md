@@ -1,18 +1,31 @@
 ### DIOD security
 
-`diod` uses [MUNGE](https://github.com/dun/munge) for authentication.
+`diod` optionally uses [MUNGE](https://github.com/dun/munge) for authentication.
 Briefly, a MUNGE credential is a user's uid and gid plus optional payload,
 encrypted using a secret shared between client and server, then base64
 encoded.
 
-Although 9P contains a framework for external authentication, it seemed
-more straightforward to simply pass the MUNGE credential in as the value
-of the `uname=` mount option on the client (v9fs) side.
-A 9P _attach_ message is generated at mount time containing this credential
-in the `uname` field.
-If the initial authenticated _attach_ is successful, subsequent _attach_
-messages on the same socket without MUNGE credentials are accepted,
-provided they originate from the same user name, or the original user was root.
+The `diodmount` mount helper (typically installed as `/sbin/mount.diod`) establishes
+a connection with the server and performs the following handshake in user space:
+```
+Tauth afid uname aname n_uname
+Rauth aqid
+Twrite afid offset count <munge cred>
+Rwrite count
+Tattach fid afid uname aname n_uname
+Rattach qid
+Tclunk afid
+Rclunk
+```
+After this handshake, assuming the crediential is authenticated on the server,
+`diod` associates the autenticated `uname` with the connection and will accept
+future `Tattach` requests for that user with `afid` set to -1.  Furthermore,
+if the user was root, and the server is configured for multiuser, future
+`Tattach` requests for other users are also accepted without authentication.
+
+The mount helper then makes the `mount(2)` system call, passing the server-connected
+file descriptor(s) into the kernel as a mount option.  The v9fs client makes
+future `Tattach` requests with `afid` set to -1.
 
 #### public mounts
 

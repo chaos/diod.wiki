@@ -85,9 +85,3 @@ The _exports_ file simply provides a mechanism for `diodmount` to list the
 available exports.  In the future, other synthetic files may be added to
 `diodctl`, e.g. to facilitate performance monitoring or batch system
 management of I/O resources.
-
-#### other security
-
-In addition to MUNGE authentication, `diod` and `diodctl` access can be
-limited by a configurable listen address list, configurable file system
-exports, and TCP wrapper support.

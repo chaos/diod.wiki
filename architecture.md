@@ -1,8 +1,10 @@
-### DIOD architecture
+### DIOD I/O forwarding strategy
+
+Warning: this is an ancient artifact
 
 #### Overview
 
-*diod* is an I/O forwarding server that implements a variant of the 9P protocol
+*diod* implements a variant of the 9P protocol
 from the Plan 9 operating system.  When paired with a modified version of
 the *v9fs* Linux 9P client, *diod* allows a file system to be exported over a
 TCP/IP network in a manner similar to NFS.

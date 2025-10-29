@@ -1,3 +1,5 @@
+Note: this is currently (Oct 2025) out of date with respect to `protocol.md` in the source tree.
+
 ### Overview
 
 The diod server implements the 9P2000.L protocol, a variant of 9P from the

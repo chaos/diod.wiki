@@ -1,1 +1,0 @@
-This has moved to https://github.com/chaos/diod/blob/master/protocol.md

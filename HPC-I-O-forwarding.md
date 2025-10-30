@@ -1,6 +1,6 @@
-### DIOD I/O forwarding strategy
-
 Warning: this is an ancient artifact
+
+### DIOD I/O forwarding strategy
 
 #### Overview
 
